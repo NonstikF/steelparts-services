@@ -15,14 +15,6 @@
   width: min(100% - clamp(32px, 8vw, 112px), 1232px);
   margin-inline: auto;
 }
-.demo-watermark {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  pointer-events: none;
-  user-select: none;
-  background: url('/demo-watermark.svg') repeat;
-}
 .direction-inner { display: flex; gap: 10px; align-items: center; }
 .demo-label, .direction-inner [role=group], .direction-inner button, .hero-kicker,
 .gallery-link, .blueprint-link, .scene-buttons, .hero-finder h2, .scope-controls {

@@ -11,6 +11,7 @@ import { QuoteBuilder } from './QuoteBuilder';
 import { ReviewsAndLocation } from './ReviewsAndLocation';
 import { DirectionSwitcher, readDirection, type Direction } from './DirectionSwitcher';
 import { DirectionHero } from './DirectionHero';
+import { DemoWatermark } from './DemoWatermark';
 
 export const SteelPartsApp: React.FC = () => {
   const [lang, setLang] = useState<Lang>('es');
@@ -55,7 +56,7 @@ export const SteelPartsApp: React.FC = () => {
     <MotionConfig reducedMotion="user">
       <div className={'min-h-screen relative direction-' + direction}>
         <ScrollProgressBar />
-        <div aria-hidden="true" className="demo-watermark" />
+        <DemoWatermark lang={lang} />
         <DirectionSwitcher lang={lang} direction={direction} onChange={handleChangeDirection} />
         {direction !== 'industrial' && <div className="offer-strip"><a className="offer-link" href="#cotizar">{COPY[lang].promo.tag} ↗</a></div>}
         <Navbar lang={lang} onToggleLang={handleChangeLang} light={direction === 'despiece'} showOfferBanner={direction === 'industrial'} />
