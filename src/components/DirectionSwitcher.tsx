@@ -1,5 +1,5 @@
 import { Swatches } from '@phosphor-icons/react';
-import { COPY, type Lang } from '../data/content';
+import type { Lang } from '../data/content';
 
 const directions = [
   { id: 'industrial', label: 'Industrial' },
@@ -21,9 +21,9 @@ export function DirectionSwitcher({ lang, direction, onChange }: {
   onChange: (next: Direction) => void;
 }) {
   return (
-    <div className="direction-bar">
+    <aside className="direction-bar" aria-labelledby="demo-label">
       <div className="direction-inner">
-        <span className="demo-label"><Swatches aria-hidden="true" size={16} /> DEMO</span>
+        <span id="demo-label" className="demo-label"><Swatches aria-hidden="true" size={17} />{lang === 'es' ? 'Demostración' : 'Demo'}</span>
         <div role="group" aria-label={lang === 'es' ? 'Dirección visual' : 'Visual direction'}>
           {directions.map(({ id, label }) => (
             <button key={id} type="button" aria-pressed={direction === id} onClick={() => onChange(id)}>
@@ -31,8 +31,7 @@ export function DirectionSwitcher({ lang, direction, onChange }: {
             </button>
           ))}
         </div>
-        {direction !== 'industrial' && <a className="offer-link" href="#cotizar">{COPY[lang].promo.tag} ↗</a>}
       </div>
-    </div>
+    </aside>
   );
 }

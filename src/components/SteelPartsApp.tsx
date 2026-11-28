@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { MotionConfig } from 'motion/react';
-import type { Lang } from '../data/content';
+import { COPY, type Lang } from '../data/content';
 import { ScrollProgressBar } from './MotionPrimitives';
 import { Navbar } from './Navbar';
 import { HeroSection, type SelectedVehiclePayload } from './HeroSection';
@@ -57,6 +57,7 @@ export const SteelPartsApp: React.FC = () => {
         <ScrollProgressBar />
         <div aria-hidden="true" className="demo-watermark" />
         <DirectionSwitcher lang={lang} direction={direction} onChange={handleChangeDirection} />
+        {direction !== 'industrial' && <div className="offer-strip"><a className="offer-link" href="#cotizar">{COPY[lang].promo.tag} ↗</a></div>}
         <Navbar lang={lang} onToggleLang={handleChangeLang} light={direction === 'despiece'} showOfferBanner={direction === 'industrial'} />
         <main>
           {direction === 'industrial'
