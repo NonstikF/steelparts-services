@@ -14,7 +14,7 @@ import { DirectionHero } from './DirectionHero';
 
 export const SteelPartsApp: React.FC = () => {
   const [lang, setLang] = useState<Lang>('es');
-  const [direction, setDirection] = useState<Direction>('circuito');
+  const [direction, setDirection] = useState<Direction>('industrial');
   const [selectedVehicle, setSelectedVehicle] =
     useState<SelectedVehiclePayload | null>(null);
 
@@ -25,8 +25,8 @@ export const SteelPartsApp: React.FC = () => {
     try {
       const savedLang = window.localStorage.getItem('steelparts-lang');
       if (savedLang === 'es' || savedLang === 'en') setLang(savedLang);
-      const saved = window.localStorage.getItem('steelparts-direction');
-      if (!requested && (saved === 'circuito' || saved === 'despiece')) setDirection(saved);
+      const saved = readDirection(window.localStorage.getItem('steelparts-direction'));
+      if (!requested && saved) setDirection(saved);
     } catch {
       // Direct links still work when browser storage is unavailable.
     }

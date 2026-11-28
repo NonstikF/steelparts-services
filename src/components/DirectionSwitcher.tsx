@@ -1,7 +1,13 @@
 import { Swatches } from '@phosphor-icons/react';
 import { COPY, type Lang } from '../data/content';
 
-export type Direction = 'industrial' | 'circuito' | 'despiece';
+const directions = [
+  { id: 'industrial', label: 'Industrial' },
+  { id: 'circuito', label: 'Circuito' },
+  { id: 'despiece', label: 'Despiece' },
+] as const;
+
+export type Direction = (typeof directions)[number]['id'];
 
 export function readDirection(value: string | null): Direction | null {
   if (value === '1' || value === 'industrial') return 'industrial';
@@ -14,15 +20,14 @@ export function DirectionSwitcher({ lang, direction, onChange }: {
   direction: Direction;
   onChange: (next: Direction) => void;
 }) {
-  const options = ['circuito', 'despiece'] as const;
   return (
     <div className="direction-bar">
       <div className="direction-inner">
         <span className="demo-label"><Swatches aria-hidden="true" size={16} /> DEMO</span>
         <div role="group" aria-label={lang === 'es' ? 'Dirección visual' : 'Visual direction'}>
-          {options.map(option => (
-            <button key={option} type="button" aria-pressed={direction === option} onClick={() => onChange(option)}>
-              <i aria-hidden="true" className={'swatch-' + option} />{option === 'circuito' ? 'Circuito' : 'Despiece'}
+          {directions.map(({ id, label }) => (
+            <button key={id} type="button" aria-pressed={direction === id} onClick={() => onChange(id)}>
+              <i aria-hidden="true" className={'swatch-' + id} />{label}
             </button>
           ))}
         </div>
