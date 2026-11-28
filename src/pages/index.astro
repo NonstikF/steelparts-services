@@ -1,0 +1,86 @@
+---
+import '@fontsource/chakra-petch/600.css';
+import '@fontsource/chakra-petch/700.css';
+import '@fontsource/chakra-petch/700-italic.css';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/600.css';
+import '../styles/global.css';
+import { SteelPartsApp } from '../components/SteelPartsApp';
+import { BUSINESS } from '../data/content';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoRepair',
+  name: BUSINESS.name,
+  alternateName: 'Reconstructora de Flechas y Cremalleras SteelParts',
+  description:
+    'Taller especializado y distribuidora de cremalleras electrónicas, hidráulicas y manuales, flechas homocinéticas, bombas de power, hidroboosters, kits de retenes y suspensión en Tijuana, B.C.',
+  telephone: BUSINESS.officePhoneTel,
+  email: BUSINESS.email,
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'C. 8va. Miguel Hidalgo 2433, Zona Centro',
+    addressLocality: 'Tijuana',
+    addressRegion: 'B.C.',
+    postalCode: '22000',
+    addressCountry: 'MX',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: BUSINESS.coordinates.lat,
+    longitude: BUSINESS.coordinates.lng,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '08:00',
+      closes: '18:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: 'Saturday',
+      opens: '08:00',
+      closes: '15:00',
+    },
+  ],
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: BUSINESS.rating,
+    reviewCount: BUSINESS.reviewCount,
+  },
+  sameAs: [BUSINESS.instagramUrl, BUSINESS.facebookUrl],
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>SteelParts Services | Cremalleras, Flechas y Suspensión en Tijuana</title>
+    <meta
+      name="description"
+      content="Especialistas en reconstrucción, venta e instalación de cremalleras electrónicas (EPS), hidráulicas, flechas homocinéticas, bombas de power y suspensión en Zona Centro, Tijuana. Garantía por escrito y envíos a todo México."
+    />
+    <meta property="og:title" content="SteelParts Services | Soluciones de Dirección y Suspensión" />
+    <meta
+      property="og:description"
+      content="Cremalleras electrónicas e hidráulicas, flechas homocinéticas, kits de retenes y taller especializado en Tijuana, B.C. 4.5 estrellas en Google Maps."
+    />
+    <meta property="og:image" content="/images/hero-eps-rack.jpg" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#14171b" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <SteelPartsApp client:load />
+  </body>
+</html>

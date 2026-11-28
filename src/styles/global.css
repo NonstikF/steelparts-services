@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Chakra Petch", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-canvas: #f5f6f7;
+  --color-surface: #ffffff;
+  --color-steel-dark: #14171b;
+  --color-steel-mid: #1f2329;
+  --color-ink-dark: #111317;
+  --color-ink-body: #424955;
+  --color-ink-muted: #687182;
+  --color-lime-brand: #6ec80e;
+  --color-lime-bright: #7ee216;
+  --color-lime-dark: #4f9406;
+  --color-crimson-promo: #c41230;
+}
+
+:root {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
+
+html,
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink-dark);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(110, 200, 14, 0.25);
+  color: #111317;
+}
+
+/* Signature SteelParts diagonal racing slash */
+.clip-slash-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
+}
+
+@media (max-width: 768px) {
+  .clip-slash-bottom {
+    clip-path: polygon(0 0, 100% 0, 100% 97%, 0 100%);
+  }
+}
+
+/* Subtle architectural blueprint grid for bright surfaces */
+.bg-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(17, 19, 23, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 23, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle architectural grid for dark steel sections */
+.bg-steel-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+/* Single smooth marquee animation (used strictly once for vehicle brands) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e9ecf0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9aa3b2;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6ec80e;
+}
