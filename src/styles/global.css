@@ -4,6 +4,8 @@
   --font-display: "Chakra Petch", sans-serif;
   --font-sans: "Plus Jakarta Sans", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+  --font-condensed: "Barlow Condensed", sans-serif;
+  --font-grotesk: "Space Grotesk", sans-serif;
 
   --color-canvas: #f5f6f7;
   --color-surface: #ffffff;
@@ -44,31 +46,12 @@ body {
   color: #111317;
 }
 
-/* Signature SteelParts diagonal racing slash */
-.clip-slash-bottom {
-  clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
-}
-
-@media (max-width: 768px) {
-  .clip-slash-bottom {
-    clip-path: polygon(0 0, 100% 0, 100% 97%, 0 100%);
-  }
-}
-
 /* Subtle architectural blueprint grid for bright surfaces */
 .bg-light-grid {
   background-image:
     linear-gradient(to right, rgba(17, 19, 23, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(17, 19, 23, 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
-}
-
-/* Subtle architectural grid for dark steel sections */
-.bg-steel-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 52px 52px;
 }
 
 /* Single smooth marquee animation (used strictly once for vehicle brands) */
