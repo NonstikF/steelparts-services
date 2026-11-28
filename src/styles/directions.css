@@ -11,16 +11,14 @@
   width: min(100% - clamp(32px, 8vw, 112px), 1232px);
   margin-inline: auto;
 }
-.direction-bar::before {
-  content: '';
+.demo-watermark {
   position: fixed;
   inset: 0;
+  z-index: 30;
   pointer-events: none;
+  user-select: none;
   background: url('/demo-watermark.svg') repeat;
-  opacity: .48;
-  z-index: -1;
 }
-.direction-industrial .direction-bar::before { opacity: 1; }
 .direction-inner { display: flex; gap: 18px; align-items: center; min-height: 42px; }
 .demo-label, .direction-inner [role=group], .direction-inner button, .hero-kicker,
 .gallery-link, .blueprint-link, .scene-buttons, .hero-finder h2, .scope-controls {

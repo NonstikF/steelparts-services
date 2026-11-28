@@ -55,6 +55,7 @@ export const SteelPartsApp: React.FC = () => {
     <MotionConfig reducedMotion="user">
       <div className={'min-h-screen relative direction-' + direction}>
         <ScrollProgressBar />
+        <div aria-hidden="true" className="demo-watermark" />
         <DirectionSwitcher lang={lang} direction={direction} onChange={handleChangeDirection} />
         <Navbar lang={lang} onToggleLang={handleChangeLang} light={direction === 'despiece'} showOfferBanner={direction === 'industrial'} />
         <main>
