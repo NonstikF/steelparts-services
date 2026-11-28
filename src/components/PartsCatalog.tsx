@@ -145,7 +145,7 @@ export const PartsCatalog: React.FC<PartsCatalogProps> = ({ lang }) => {
           {filteredParts.length > 0 ? (
             <motion.div
               layout
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              className="parts-results grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
             >
               {filteredParts.map((item) => {
                 const localized = item[lang];

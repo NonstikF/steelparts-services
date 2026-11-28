@@ -9,76 +9,65 @@ import { PartsCatalog } from './PartsCatalog';
 import { ProcessSection } from './ProcessSection';
 import { QuoteBuilder } from './QuoteBuilder';
 import { ReviewsAndLocation } from './ReviewsAndLocation';
-import { DemoWatermark, type VisualDirection } from './DemoWatermark';
-import { EditorialDirection } from './EditorialDirection';
+import { DirectionSwitcher, readDirection, type Direction } from './DirectionSwitcher';
+import { DirectionHero } from './DirectionHero';
 
 export const SteelPartsApp: React.FC = () => {
   const [lang, setLang] = useState<Lang>('es');
-  const [direction, setDirection] = useState<VisualDirection>('1');
+  const [direction, setDirection] = useState<Direction>('circuito');
   const [selectedVehicle, setSelectedVehicle] =
     useState<SelectedVehiclePayload | null>(null);
 
   useEffect(() => {
-    const savedLang = window.localStorage.getItem('steelparts-lang');
-    if (savedLang === 'es' || savedLang === 'en') {
-      setLang(savedLang);
-    }
-
     const params = new URLSearchParams(window.location.search);
-    const paramStyle = params.get('estilo');
-    if (paramStyle === '1' || paramStyle === '2') {
-      setDirection(paramStyle);
-      return;
-    }
-
-    const savedDir = window.localStorage.getItem('steelparts-direction');
-    if (savedDir === '1' || savedDir === '2') {
-      setDirection(savedDir);
+    const requested = readDirection(params.get('estilo'));
+    if (requested) setDirection(requested);
+    try {
+      const savedLang = window.localStorage.getItem('steelparts-lang');
+      if (savedLang === 'es' || savedLang === 'en') setLang(savedLang);
+      const saved = window.localStorage.getItem('steelparts-direction');
+      if (!requested && (saved === 'circuito' || saved === 'despiece')) setDirection(saved);
+    } catch {
+      // Direct links still work when browser storage is unavailable.
     }
   }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    window.localStorage.setItem('steelparts-lang', lang);
   }, [lang]);
 
-  const handleChangeDirection = (next: VisualDirection) => {
+  const handleChangeLang = (next: Lang) => {
+    setLang(next);
+    try { window.localStorage.setItem('steelparts-lang', next); } catch { /* Optional preference */ }
+  };
+
+  const handleChangeDirection = (next: Direction) => {
     setDirection(next);
-    window.localStorage.setItem('steelparts-direction', next);
+    try { window.localStorage.setItem('steelparts-direction', next); } catch { /* Optional preference */ }
     const url = new URL(window.location.href);
     url.searchParams.set('estilo', next);
+    url.hash = '';
     window.history.replaceState({}, '', url.toString());
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen relative">
+      <div className={'min-h-screen relative direction-' + direction}>
         <ScrollProgressBar />
-        <DemoWatermark
-          lang={lang}
-          direction={direction}
-          onChangeDirection={handleChangeDirection}
-        />
-
-        {direction === '1' ? (
-          <div className="min-h-screen bg-[#f5f6f7] text-[#111317] relative">
-            <Navbar lang={lang} onToggleLang={setLang} />
-            <main>
-              <HeroSection
-                lang={lang}
-                onSelectFromFinder={(vehicle) => setSelectedVehicle({ ...vehicle })}
-              />
-              <ServicesBento lang={lang} />
-              <PartsCatalog lang={lang} />
-              <ProcessSection lang={lang} />
-              <QuoteBuilder lang={lang} externalVehicle={selectedVehicle} />
-              <ReviewsAndLocation lang={lang} />
-            </main>
-          </div>
-        ) : (
-          <EditorialDirection lang={lang} onToggleLang={setLang} />
-        )}
+        <DirectionSwitcher lang={lang} direction={direction} onChange={handleChangeDirection} />
+        <Navbar lang={lang} onToggleLang={handleChangeLang} light={direction === 'despiece'} showOfferBanner={direction === 'industrial'} />
+        <main>
+          {direction === 'industrial'
+            ? <HeroSection lang={lang} onSelectFromFinder={setSelectedVehicle} />
+            : <DirectionHero direction={direction} lang={lang} onSelect={setSelectedVehicle} />}
+          {direction === 'despiece'
+            ? [<PartsCatalog key="catalog" lang={lang} />, <ServicesBento key="services" lang={lang} />]
+            : [<ServicesBento key="services" lang={lang} />, <PartsCatalog key="catalog" lang={lang} />]}
+          <ProcessSection lang={lang} />
+          <QuoteBuilder lang={lang} externalVehicle={selectedVehicle} />
+          <ReviewsAndLocation lang={lang} />
+        </main>
       </div>
     </MotionConfig>
   );

@@ -8,12 +8,15 @@ import { ActionButton, PRECISION_EASE } from './MotionPrimitives';
 interface NavbarProps {
   lang: Lang;
   onToggleLang: (next: Lang) => void;
+  light?: boolean;
+  showOfferBanner?: boolean;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang }) => {
+export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, light = false, showOfferBanner = true }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [showPromo, setShowPromo] = useState(true);
-  const [scrolled, setScrolled] = useState(false);
+  const [pastTop, setScrolled] = useState(false);
+  const scrolled = light || pastTop;
   const t = COPY[lang];
 
   useEffect(() => {
@@ -46,7 +49,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang }) => {
   return (
     <>
       <AnimatePresence>
-        {showPromo && (
+        {showOfferBanner && showPromo && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}

@@ -202,6 +202,7 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
   return (
     <section
       id="cotizar"
+      tabIndex={-1}
       className="py-20 sm:py-28 px-4 sm:px-6 bg-white border-y border-[#dfe3e8]"
     >
       <div className="max-w-7xl mx-auto">
